@@ -122,6 +122,21 @@ MiSTer Core OSD (F12 or OSD button) :
 
       This will show this document on the Mister display.  Note this option is on the System OSD display.
   
+## Local terminal (no external computer needed)
+
+OSD option "Local Terminal" (default Off). When On, the Altair serial port is connected to an
+on-screen 80x45 text terminal and the keyboard attached to the MiSTer. The Console Port and
+User IO Port selections are ignored while it is On; with it Off nothing changes.
+
+- The screen starts in terminal view. **F10** switches between the terminal and the front panel
+  (needed to flip the RUN/RESET switches; while the terminal is shown the keyboard goes to the
+  Altair, while the front panel is shown it controls the switches as before).
+- Serial settings are the same as the external port (19200 8N1, 6850 at ports 00/01).
+- No local echo: characters are echoed by the program running on the Altair (e.g. SIOEcho, BASIC).
+- "Terminal Upper Case" (default Yes) converts letters to upper case, which Altair BASIC needs.
+- Supported output controls: CR, LF, BS/DEL (cursor left), TAB, FF (clear screen).
+- Ctrl+letter sends the control code. Backspace sends 0x08. Keys do not auto-repeat.
+
 ## Serial port
 
  We have implemented a serial port as part of the Altair8800 core.  To use it you need to have an I/O Board v5.5 or later with a USER I/O port.  If you do not have this I/O board you can wire directly to the DE10-Nano.
